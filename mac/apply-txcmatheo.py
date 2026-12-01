@@ -61,6 +61,33 @@ edit("portable/app/packaging/Info.plist.in", [
 ])
 edit("portable/app/qml/Main.qml", [('title: "PushFPS"', 'title: "Txcmatheo Vision"')])
 
+# 3b. Portada al estilo de Windows (mac/qml/HomePage.qml) con el logo grande de la portada de Windows.
+import shutil, json
+home = open(os.path.join(here, "qml", "HomePage.qml"), encoding="utf-8").read().replace("__TXC_VERSION__", version)
+open(os.path.join(src, "portable", "app", "qml", "HomePage.qml"), "w", encoding="utf-8").write(home)
+for img in ("wordmark-dusk.png", "wordmark-dusk-glow.png"):
+    shutil.copy2(os.path.join(repo, "qml", "Veyra", img), os.path.join(src, "portable", "app", "qml", img))
+edit("portable/app/CMakeLists.txt", [
+    ("set(pushfps_qml_resources qml/logo.png qml/icon.png)",
+     "set(pushfps_qml_resources qml/logo.png qml/icon.png qml/wordmark-dusk.png qml/wordmark-dusk-glow.png)"),
+])
+print("portada Txcmatheo")
+
+# 3c. Textos traducidos que nombran a la app (no los créditos ni la licencia): "Txcmatheo Vision".
+cat_path = os.path.join(src, "i18n", "catalog.json")
+cat = json.load(open(cat_path, encoding="utf-8"))
+own = {"打开 PushFPS 时直接连接上次使用的采集卡", "打开时自动连接"}
+renamed = 0
+for e in cat["entries"]:
+    src_file = str(e.get("src", ""))
+    if e.get("zh") in own or (src_file.endswith("AppController.cpp") and "权限" in str(e.get("zh", ""))):
+        for k, v in list(e.items()):
+            if k not in ("zh", "zh-TW", "src") and isinstance(v, str) and "PushFPS" in v:
+                e[k] = v.replace("PushFPS", "Txcmatheo Vision"); renamed += 1
+assert renamed > 0, "catalog.json: no encuentro los textos de la app"
+json.dump(cat, open(cat_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("textos renombrados:", renamed)
+
 # 4. Ajustes → Acerca de: nuestro nombre y versión, con los créditos de PushFPS y Veyra.
 edit("portable/app/qml/SettingsPage.qml", [
     ('Line { text: "PushFPS " + app.version + " · " + app.platformName }',
