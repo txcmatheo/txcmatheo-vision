@@ -22,7 +22,11 @@ Rectangle {
 
     readonly property bool threePane: false
     readonly property Item videoViewport: null
-    readonly property bool es: Qt.uiLanguage.indexOf("es") === 0
+    // El idioma de la app (Ajustes → Idioma, "auto" = el del Mac), no Qt.uiLanguage: con "auto" o --lang
+    // el traductor activo manda; si traduce "打开视频" como "Abrir vídeo", la interfaz está en español.
+    readonly property bool es: app.language === "es"
+                               || (app.language === "auto" && Qt.locale().name.indexOf("es") === 0)
+                               || qsTr("打开视频") === "Abrir vídeo"
     readonly property bool wide: width >= 980
 
     // Secciones plegadas de la configuración rápida (misma preferencia que la portada de PushFPS).
