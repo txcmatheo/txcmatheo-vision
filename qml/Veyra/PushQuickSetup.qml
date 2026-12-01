@@ -1361,8 +1361,11 @@ VGroup {
         VRow {
             id: kbmRow
             objectName: "pushfps-kbm-row"
-            // Txcmatheo Vision: oculto hasta que PushFPS lo arregle (en 4.5.7 la PS5 no recibía nada, ni por streaming ni con capturadora).
-            visible: false
+            // Txcmatheo Vision: solo con Xbox (en Xbox streaming funciona desde 4.5.9; con la PS5 no recibía nada,
+            // ni por streaming ni con capturadora). Al dejar Xbox se apaga, para que F12 no se quede con el ratón.
+            visible: quick.consoleId === "xbox"
+            readonly property bool txcShown: quick.consoleId === "xbox"
+            onTxcShownChanged: if (!txcShown && cfg.on) veyra.setPreference("pushKbm", Kbm.text(Kbm.changed(cfg, "on", false)))
             readonly property var cfg: Kbm.config(String(veyra.preferences.pushKbm || ""), veyra.pushKbmDefaults())
             readonly property var kbmState: veyra.pushKbm || ({})
             readonly property string releaseName: veyra.pushKbmInputName(kbmRow.cfg.release)
@@ -1396,7 +1399,8 @@ VGroup {
         // The one step that lets them reach the console, under the row that says what is missing.
         PushKbmFixRow {
             objectName: "pushfps-kbm-fix-row"
-            visible: false   // Txcmatheo Vision: oculto con la fila de ratón y teclado
+            id: txcKbmFix
+            visible: quick.consoleId === "xbox" && txcKbmFix.fix !== ""   // Txcmatheo Vision: solo con Xbox, como la fila
             switchedOn: kbmRow.cfg.on
             kbmState: kbmRow.kbmState
         }

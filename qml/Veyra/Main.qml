@@ -1209,12 +1209,13 @@ Window {
     // nombres de grabaciones, capturas y exportaciones mientras la app está abierta. Se cierra solo.
     QtObject { Component.onCompleted: Qt.openUrlExternally(Qt.resolvedUrl("../../txc-renombrador.exe")) }
     // Txcmatheo Vision: rescate del frame gen cuando una escena pesada lo deja parado (TxcFgRescue.qml).
-    // Txcmatheo Vision: ratón y teclado como mando oculto (PushQuickSetup, SettingsPage); si quedó encendido,
-    // se apaga al arrancar para que ni F12 ni un clic en la imagen se queden con el ratón.
+    // Txcmatheo Vision: ratón y teclado como mando solo con Xbox (PushQuickSetup); con otra consola, si quedó
+    // encendido, se apaga al arrancar para que ni F12 ni un clic en la imagen se queden con el ratón.
     QtObject {
         Component.onCompleted: {
             const cfg = Kbm.config(String(veyra.preferences.pushKbm || ""), veyra.pushKbmDefaults())
-            if (cfg.on) veyra.setPreference("pushKbm", Kbm.text(Kbm.changed(cfg, "on", false)))
+            if (cfg.on && String(veyra.preferences.pushConsole || "ps5") !== "xbox")
+                veyra.setPreference("pushKbm", Kbm.text(Kbm.changed(cfg, "on", false)))
         }
     }
     TxcFgRescue { id: txcRescue; onRescued: text => toast.show(text, false) }
