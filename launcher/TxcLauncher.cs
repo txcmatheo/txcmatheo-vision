@@ -212,12 +212,14 @@ static class TxcLauncher
         rel = rel.Replace('\\', '/').ToLowerInvariant();
         return rel.StartsWith("app/runtime_local/user-data") || rel.StartsWith("app/logs/");
     }
-    // El renombrador sigue vivo unos segundos después de cerrar la app; su exe estaría bloqueado.
+    // El renombrador y el estado de Discord (txc-discord.exe) siguen vivos unos segundos después de cerrar
+    // la app; sus exe estarían bloqueados al instalar.
     static void StopRenamer()
     {
-        string exe = Path.GetFullPath(Path.Combine(App, "txc-renombrador.exe"));
-        foreach (var p in Process.GetProcessesByName("txc-renombrador"))
+        foreach (var name in new[] { "txc-renombrador", "txc-discord" })
+        foreach (var p in Process.GetProcessesByName(name))
         {
+            string exe = Path.GetFullPath(Path.Combine(App, name + ".exe"));
             try
             {
                 if (string.Equals(Path.GetFullPath(p.MainModule.FileName), exe, StringComparison.OrdinalIgnoreCase))

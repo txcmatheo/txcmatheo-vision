@@ -1208,6 +1208,14 @@ Window {
     // Txcmatheo Vision: el renombrador (txc-renombrador.exe, junto al exe) quita "PushFPS"/"_veyra" de los
     // nombres de grabaciones, capturas y exportaciones mientras la app está abierta. Se cierra solo.
     QtObject { Component.onCompleted: Qt.openUrlExternally(Qt.resolvedUrl("../../txc-renombrador.exe")) }
+    // Txcmatheo Vision: estado en Discord propio (txc-discord.exe, junto al exe; lo enciende la configuración
+    // rápida). El del motor (solo con imagen de consola) se deja apagado para que no choquen.
+    QtObject {
+        Component.onCompleted: {
+            if (veyra.preferences.pushDiscordPresence === true) veyra.setPreference("pushDiscordPresence", false)
+            Qt.openUrlExternally(Qt.resolvedUrl("../../txc-discord.exe"))
+        }
+    }
     // Txcmatheo Vision: rescate del frame gen cuando una escena pesada lo deja parado (TxcFgRescue.qml).
     // Txcmatheo Vision: ratón y teclado como mando solo con Xbox (PushQuickSetup); con otra consola, si quedó
     // encendido, se apaga al arrancar para que ni F12 ni un clic en la imagen se queden con el ratón.

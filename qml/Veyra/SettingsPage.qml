@@ -1387,8 +1387,9 @@ VPage {
                             }
                         }
                         // PushFPS: the Discord status (what friends see on the user's Discord profile).
-                        PushDiscordRow { part: "status" }
-                        PushDiscordRow { part: "game" }
+                        // Txcmatheo Vision: el estado de Discord es el nuestro (configuración rápida, txc-discord.exe).
+                        PushDiscordRow { part: "status"; visible: false }
+                        PushDiscordRow { part: "game"; visible: false }
                     }
                     VH3 { text: qsTr("虚拟摄像机"); Layout.topMargin: 6 }
                     VGroup {

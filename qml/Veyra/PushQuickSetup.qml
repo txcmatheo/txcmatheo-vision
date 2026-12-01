@@ -1329,6 +1329,25 @@ VGroup {
                 }
             }
         }
+        // Txcmatheo Vision: estado en Discord propio (txc-discord.exe, lo arranca Main.qml): sale desde que se abre
+        // la app ("En el menú") y, jugando, el perfil, la consola y los fps. Apagado por defecto (pushProfiles.txc.discord).
+        VRow {
+            id: txcDiscordRow
+            objectName: "txc-discord-row"
+            readonly property bool es: Qt.uiLanguage.indexOf("es") === 0
+            label: es ? "Estado en Discord" : "Discord status"
+            hint: es ? "Tus amigos ven en Discord que usas Txcmatheo Vision: en el menú, o el juego, la consola y los fps. Necesita la app de Discord abierta en el PC"
+                     : "Friends see on Discord that you use Txcmatheo Vision: in the menu, or the game, console and FPS. Needs the Discord app open on this PC"
+            VSwitch {
+                objectName: "txc-discord"
+                checked: !!(quick.profiles.txc && quick.profiles.txc.discord === true)
+                onToggled: checked => {
+                    const p = quick.copyProfiles()
+                    p.txc = Object.assign({}, p.txc || {}, { discord: checked })
+                    quick.writeProfiles(p)
+                }
+            }
+        }
         VRow {
             objectName: "pushfps-game-fps-row"
             label: qsTr("游戏帧率")

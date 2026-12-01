@@ -119,10 +119,10 @@ static class TxcInstalador
 
     public static bool AppOpen(string dir) { return RunningIn(dir, AppName).Count > 0; }
 
-    // El renombrador sigue vivo unos segundos después de cerrar la app; su exe estaría bloqueado.
+    // El renombrador y el estado de Discord siguen vivos unos segundos después de cerrar la app; sus exe estarían bloqueados.
     public static void StopRenamer(string dir)
     {
-        foreach (var p in RunningIn(dir, "txc-renombrador")) { try { p.Kill(); p.WaitForExit(5000); } catch { } }
+        foreach (var p in RunningIn(dir, "txc-renombrador", "txc-discord")) { try { p.Kill(); p.WaitForExit(5000); } catch { } }
     }
 
     // ---- Accesos directos (WScript.Shell por COM) ----
