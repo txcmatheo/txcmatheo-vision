@@ -581,6 +581,9 @@ Window {
         onRequestPage: p => {
             if (root.fullscreen && root.goPageTarget(p) !== root.page) root.toggleFullscreen()
             root.goPage(p)
+            // Txcmatheo Vision: el botón Minimal entra también a pantalla completa (sin barra de tareas),
+            // como el botón de pantalla completa de la portada; solo con imagen, para no tapar una pantalla vacía.
+            if (p === "min" && !root.fullscreen && veyra.hasSource) Qt.callLater(root.toggleFullscreen)
         }
         onRequestMinimize: root.showMinimized()
         onRequestMaximize: root.toggleMaximized()
