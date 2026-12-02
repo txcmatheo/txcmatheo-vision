@@ -16,6 +16,7 @@ VAccentFill 1.0 VAccentFill.qml
 DuskIntro 1.0 DuskIntro.qml
 TxcAutoProfile 1.0 TxcAutoProfile.qml
 TxcFgRescue 1.0 TxcFgRescue.qml
+TxcAudioDirect 1.0 TxcAudioDirect.qml
 VButton 1.0 VButton.qml
 VCard 1.0 VCard.qml
 VDot 1.0 VDot.qml

@@ -386,7 +386,15 @@ DialogLayer {
         VRow {
             id: audioSuggest
             objectName: "pushfps-capture-audio-suggest-row"
-            readonly property int suggestion: veyra.captureAudioSuggestion === undefined ? -1 : Number(veyra.captureAudioSuggestion)
+            // Txcmatheo Vision: si la sugerencia es la entrada [WASAPI], ofrecer su gemela [DirectShow] (sin zumbido).
+            readonly property int suggestion: {
+                const s = veyra.captureAudioSuggestion === undefined ? -1 : Number(veyra.captureAudioSuggestion)
+                const list = veyra.captureAudioInputs || []
+                const cur = list.find(x => String(x.id) === String(s))
+                if (!cur || String(cur.label).indexOf("[WASAPI] ") !== 0) return s
+                const ds = list.find(x => String(x.label) === "[DirectShow] " + String(cur.label).substring(9))
+                return ds ? Number(ds.id) : s
+            }
             visible: veyra.captureAudioChoice === -1 && suggestion !== -1
             label: qsTr("没有声音输入")
             hint: qsTr("现在连接不会有声音。这张采集卡自己的声音输入已经找到：%1").arg(captureDialog.labelOf(veyra.captureAudioInputs, suggestion, ""))

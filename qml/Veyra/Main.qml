@@ -1227,6 +1227,8 @@ Window {
         }
     }
     TxcFgRescue { id: txcRescue; onRescued: text => toast.show(text, false) }
+    // Txcmatheo Vision: el audio de la capturadora pasa una vez de [WASAPI] a [DirectShow] (zumbido; TxcAudioDirect.qml).
+    TxcAudioDirect { quick: homePage.quickSetupItem; onSwitched: text => toast.show(text, false) }
     // Desde PushFPS 4.5.1 el perfil guarda solo lo que cambia; la calidad bajada por el rescate no.
     Binding { target: homePage.quickSetupItem; property: "txcRescueWanted"; value: txcRescue.wanted; when: homePage.quickSetupItem !== null }
     // Toasts: a refused edit, a finished export, a failed open.
